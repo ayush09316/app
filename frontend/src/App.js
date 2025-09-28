@@ -573,10 +573,22 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [editMode, setEditMode] = useState(false);
   const [editData, setEditData] = useState({
-    name: user?.name || '',
-    phone: user?.phone || '',
-    location: user?.location || ''
+    name: currentUser?.name || '',
+    phone: currentUser?.phone || '',
+    location: currentUser?.location || ''
   });
+
+  // Update currentUser when user changes
+  useEffect(() => {
+    if (user) {
+      setCurrentUser(user);
+      setEditData({
+        name: user.name || '',
+        phone: user.phone || '',
+        location: user.location || ''
+      });
+    }
+  }, [user]);
 
   useEffect(() => {
     fetchUsers();
