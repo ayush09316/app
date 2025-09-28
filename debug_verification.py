@@ -31,18 +31,20 @@ def make_request(method, endpoint, data=None, headers=None):
         print(f"Error: {e}")
         return 500, {"error": str(e)}
 
-def get_latest_verification_token():
-    """Get the latest verification token from logs"""
+def get_latest_verification_token(email):
+    """Get the latest verification token for specific email from logs"""
     try:
-        result = subprocess.run(['tail', '-n', '10', '/var/log/supervisor/backend.out.log'], 
+        result = subprocess.run(['tail', '-n', '20', '/var/log/supervisor/backend.out.log'], 
                               capture_output=True, text=True)
         log_content = result.stdout
         print("Recent logs:")
         print(log_content)
         
-        tokens = re.findall(r'verify-email\?token=([A-Za-z0-9_-]+)', log_content)
-        if tokens:
-            return tokens[-1]
+        # Look for verification email for this specific email
+        pattern = f'VERIFICATION EMAIL for {re.escape(email)}: .*?token=([A-Za-z0-9_-]+)'
+        match = re.search(pattern, log_content)
+        if match:
+            return match.group(1)
         return None
     except Exception as e:
         print(f"Error extracting token: {e}")
