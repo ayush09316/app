@@ -597,7 +597,7 @@ const Dashboard = () => {
     e.preventDefault();
     try {
       const response = await axios.put(`${API}/profile`, editData);
-      setUser(response.data);
+      setCurrentUser(response.data);
       setEditMode(false);
     } catch (error) {
       console.error('Failed to update profile:', error);
