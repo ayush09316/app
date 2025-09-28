@@ -568,6 +568,7 @@ const LoginPage = () => {
 // Dashboard Component
 const Dashboard = () => {
   const { user, logout } = useAuth();
+  const [currentUser, setCurrentUser] = useState(user);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editMode, setEditMode] = useState(false);
