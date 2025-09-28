@@ -649,24 +649,24 @@ const Dashboard = () => {
                 <div className="space-y-3">
                   <div>
                     <label className="text-sm font-medium text-gray-500">Name</label>
-                    <p className="text-gray-900">{user?.name}</p>
+                    <p className="text-gray-900">{currentUser?.name}</p>
                   </div>
                   <div>
                     <label className="text-sm font-medium text-gray-500">Email</label>
-                    <p className="text-gray-900">{user?.email}</p>
+                    <p className="text-gray-900">{currentUser?.email}</p>
                   </div>
                   <div>
                     <label className="text-sm font-medium text-gray-500">Phone</label>
-                    <p className="text-gray-900">{user?.phone || 'Not provided'}</p>
+                    <p className="text-gray-900">{currentUser?.phone || 'Not provided'}</p>
                   </div>
                   <div>
                     <label className="text-sm font-medium text-gray-500">Location</label>
-                    <p className="text-gray-900">{user?.location || 'Not provided'}</p>
+                    <p className="text-gray-900">{currentUser?.location || 'Not provided'}</p>
                   </div>
                   <div>
                     <label className="text-sm font-medium text-gray-500">Email Verified</label>
-                    <p className={`${user?.email_verified ? 'text-green-600' : 'text-red-600'}`}>
-                      {user?.email_verified ? 'Verified' : 'Not Verified'}
+                    <p className={`${currentUser?.email_verified ? 'text-green-600' : 'text-red-600'}`}>
+                      {currentUser?.email_verified ? 'Verified' : 'Not Verified'}
                     </p>
                   </div>
                   <button
