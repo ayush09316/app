@@ -14,10 +14,7 @@ import bcrypt
 import jwt
 import secrets
 import re
-from email.mime.text import MimeType
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
-import smtplib
+# Email imports removed for simplicity - will implement proper email service later
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
