@@ -71,7 +71,7 @@ if status != 201:
 # 2. Get verification token
 print("\n2. Getting verification token from logs...")
 time.sleep(1)
-token = get_latest_verification_token()
+token = get_latest_verification_token(test_email)
 if not token:
     print("Could not get verification token!")
     exit(1)
