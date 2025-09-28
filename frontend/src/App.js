@@ -626,7 +626,7 @@ const Dashboard = () => {
               <h1 className="text-2xl font-bold text-gray-900">RecruitPro Dashboard</h1>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-gray-700">Welcome, {user?.name}</span>
+              <span className="text-gray-700">Welcome, {currentUser?.name}</span>
               <button
                 onClick={logout}
                 className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
